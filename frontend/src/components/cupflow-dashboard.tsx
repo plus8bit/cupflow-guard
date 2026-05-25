@@ -21,6 +21,8 @@ import { cupflowHookAbi, cupflowHookAddress } from "@/config/contracts";
 
 type ThemeMode = "dark" | "light";
 
+const hookExplorerUrl = "https://www.oklink.com/xlayer-test/address/0x85A067bcBF0f0443c437388F982371247bACD4C0";
+
 function readNumber(value: unknown, fallback: number) {
   if (typeof value === "bigint") return Number(value);
   if (typeof value === "number") return value;
@@ -238,13 +240,15 @@ export function CupFlowDashboard() {
               </div>
             ))}
           </div>
-          <button
+          <a
             className="mt-6 inline-flex h-[52px] items-center gap-2 rounded-[18px] bg-cup-accent px-5 py-3 text-sm font-bold text-[#111111] shadow-accent transition hover:translate-y-[-1px]"
-            type="button"
+            href={hookExplorerUrl}
+            rel="noreferrer"
+            target="_blank"
           >
             Review flow
             <ArrowRight className="h-4 w-4" />
-          </button>
+          </a>
         </div>
 
         <AgentPanel input={metrics} />
