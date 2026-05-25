@@ -21,6 +21,9 @@ library AddressConstants {
         if (chainId == 42161) {
             return address(0x360E68faCcca8cA495c1B759Fd9EEe466db9FB32); // Arbitrum One
         }
+        if (chainId == 196) {
+            return address(0x360E68faCcca8cA495c1B759Fd9EEe466db9FB32); // X Layer
+        }
         if (chainId == 137) {
             return address(0x67366782805870060151383F4BbFF9daB53e5cD6); // Polygon
         }
@@ -82,6 +85,9 @@ library AddressConstants {
         }
         if (chainId == 42161) {
             return address(0xd88F38F930b7952f2DB2432Cb002E7abbF3dD869); // Arbitrum One
+        }
+        if (chainId == 196) {
+            return address(0xcF1EAFC6928dC385A342E7C6491d371d2871458b); // X Layer
         }
         if (chainId == 137) {
             return address(0x1Ec2eBf4F37E7363FDfe3551602425af0B3ceef9); // Polygon
@@ -150,6 +156,9 @@ library AddressConstants {
         }
         if (chainId == 42161) {
             return address(0xC0077d448203c71f6b18061C2E95409b386982BE); // Arbitrum One
+        }
+        if (chainId == 196) {
+            return address(0xDa00aE15d3A71466517129255255db7c0c0956d3); // X Layer
         }
         if (chainId == 137) {
             return address(0x8b318E3CcF4495108E8Db61a5814f6bAE98e1465); // Polygon
