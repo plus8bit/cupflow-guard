@@ -1,0 +1,18 @@
+{
+  "name": "cupflow-guard",
+  "private": true,
+  "version": "0.1.0",
+  "description": "World Cup Uniswap V4 Dynamic Fee Hook plus AI Agent Dashboard for OKX X Layer Build X Hackathon.",
+  "scripts": {
+    "contracts:build": "forge build --root contracts",
+    "contracts:test": "forge test --root contracts",
+    "contracts:build:local": "forge build --root contracts --use \"$PWD/.solc/solc-0.8.30\" --offline",
+    "contracts:test:local": "forge test --root contracts --use \"$PWD/.solc/solc-0.8.30\" --offline --disable-labels",
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build",
+    "frontend:start": "npm --prefix frontend run start"
+  },
+  "workspaces": [
+    "frontend"
+  ]
+}
