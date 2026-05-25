@@ -7,6 +7,7 @@ import {Hooks} from "@uniswap/v4-core/src/libraries/Hooks.sol";
 import {IPoolManager} from "@uniswap/v4-core/src/interfaces/IPoolManager.sol";
 
 import {AddressConstants} from "hookmate/constants/AddressConstants.sol";
+import {V4PoolManagerDeployer} from "hookmate/artifacts/V4PoolManager.sol";
 
 import {HookFlagResolver} from "./base/HookFlagResolver.sol";
 import {CupFlowHook} from "../src/CupFlowHook.sol";
@@ -20,10 +21,19 @@ contract DeployCupFlow is Script {
         address poolManagerOverride = vm.envOr("POOL_MANAGER_ADDRESS", address(0));
         address poolManagerAddress =
             poolManagerOverride == address(0) ? AddressConstants.getPoolManagerAddress(block.chainid) : poolManagerOverride;
-        IPoolManager poolManager = IPoolManager(poolManagerAddress);
-
         address managerOverride = vm.envOr("CUPFLOW_MANAGER_ADDRESS", address(0));
         address manager = managerOverride == address(0) ? deployer : managerOverride;
+
+        vm.startBroadcast(deployerPrivateKey);
+
+        IPoolManager poolManager;
+        if (poolManagerAddress.code.length == 0) {
+            poolManager = IPoolManager(V4PoolManagerDeployer.deploy(deployer));
+            console2.log("testnetPoolManager", address(poolManager));
+        } else {
+            poolManager = IPoolManager(poolManagerAddress);
+            console2.log("configuredPoolManager", address(poolManager));
+        }
 
         uint160 flags = uint160(
             Hooks.AFTER_INITIALIZE_FLAG | Hooks.AFTER_ADD_LIQUIDITY_FLAG | Hooks.BEFORE_SWAP_FLAG | Hooks.AFTER_SWAP_FLAG
@@ -40,7 +50,6 @@ contract DeployCupFlow is Script {
         console2.log("create2Salt");
         console2.logBytes32(salt);
 
-        vm.startBroadcast(deployerPrivateKey);
         CupFlowHook hook = new CupFlowHook{salt: salt}(poolManager, manager);
         vm.stopBroadcast();
 
