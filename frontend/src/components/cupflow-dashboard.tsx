@@ -14,7 +14,7 @@ import {
   Zap
 } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { useReadContracts } from "wagmi";
+import { useAccount, useReadContracts } from "wagmi";
 import { AgentPanel } from "@/components/agent-panel";
 import { EventFeed } from "@/components/event-feed";
 import { cupflowHookAbi, cupflowHookAddress } from "@/config/contracts";
@@ -30,20 +30,29 @@ function readNumber(value: unknown, fallback: number) {
 }
 
 function WalletButton() {
+  const [mounted, setMounted] = useState(false);
+  const { address, isConnected } = useAccount();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
     <ConnectButton.Custom>
-      {({ account, chain, mounted, openAccountModal, openChainModal, openConnectModal }) => {
-        const ready = mounted;
-        const connected = ready && account && chain;
-        const unsupported = connected && chain.unsupported;
-        const label = !connected ? "Connect" : unsupported ? "Switch network" : account.displayName;
-        const handleClick = !connected ? openConnectModal : unsupported ? openChainModal : openAccountModal;
+      {({ chain, mounted: rainbowMounted, openAccountModal, openChainModal, openConnectModal }) => {
+        const ready = mounted && rainbowMounted;
+        const connected = ready && isConnected && Boolean(address) && Boolean(chain);
+        const unsupported = connected && Boolean(chain?.unsupported);
+        const shortAddress = address ? `${address.slice(0, 6)}...${address.slice(-4)}` : "";
+        const label = !connected ? "Connect Wallet" : unsupported ? "Switch network" : shortAddress;
+        const handleClick = !ready ? undefined : !connected ? openConnectModal : unsupported ? openChainModal : openAccountModal;
 
         return (
           <button
             className="inline-flex h-14 items-center gap-3 rounded-[18px] border border-black/10 bg-[#111111] px-5 text-base font-semibold text-white shadow-soft transition hover:translate-y-[-1px] hover:bg-black disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/10 dark:bg-white dark:text-[#111111] dark:hover:bg-zinc-100"
             disabled={!ready}
             onClick={handleClick}
+            suppressHydrationWarning
             type="button"
           >
             <Wallet className="h-5 w-5" />

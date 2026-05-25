@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "preview": "next build && next start",
     "lint": "next lint"
   },
   "dependencies": {
@@ -30,4 +31,3 @@
     "typescript": "^5.7.2"
   }
 }
-
