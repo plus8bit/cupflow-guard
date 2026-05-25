@@ -6,25 +6,24 @@ export type AgentInput = {
 };
 
 export function explainMarketState(input: AgentInput) {
-  const phaseLabel = ["Pre-match", "Live match", "Post-match"][input.phase] ?? "Unknown";
+  const phaseLabel = ["pre-market", "live volatility", "settlement"][input.phase] ?? "unknown";
 
   if (input.phase === 1) {
     return {
       title: "Live volatility protection active",
-      body: `The hook is in ${phaseLabel}. Fee is ${input.feeBps} bps with ${input.volatilityBps} bps volatility buffer. The pool is intentionally more defensive while match-driven trading is active.`
+      body: `The hook is in ${phaseLabel} mode. Fee is ${input.feeBps} bps with a ${input.volatilityBps} bps volatility buffer. The pool becomes more defensive while event-driven trading intensity is active.`
     };
   }
 
   if (input.phase === 2) {
     return {
-      title: "Post-match normalization",
-      body: `The hook is in ${phaseLabel}. Fee is ${input.feeBps} bps and recent hook events count is ${input.eventCount}. The pool is returning to standard trading conditions.`
+      title: "Settlement normalization",
+      body: `The hook is in ${phaseLabel} mode. Fee is ${input.feeBps} bps and recent hook event count is ${input.eventCount}. The pool is returning to standard trading conditions.`
     };
   }
 
   return {
-    title: "Pre-match baseline",
-    body: `The hook is in ${phaseLabel}. Fee is ${input.feeBps} bps. The dashboard will highlight increased volatility when the manager switches the market to live phase.`
+    title: "Baseline fee mode",
+    body: `The hook is in ${phaseLabel} mode. Fee is ${input.feeBps} bps. The dashboard will highlight increased volatility when the manager switches the market to live execution.`
   };
 }
-

@@ -2,10 +2,10 @@
 
 CupFlow Guard is a unified submission for the OKX Build X Hackathon tracks:
 
-- X Cup: World Cup themed AI/trading experience on X Layer.
+- X Cup: event-aware AI/trading experience on X Layer.
 - Hook the Future: Uniswap V4 Hook and V4 Pool deployed on X Layer.
 
-The MVP combines a match-phase-aware Uniswap V4 hook with a Next.js dashboard. The hook adjusts swap behavior around World Cup market phases, while the dashboard reads hook state, displays on-chain events, and explains current market conditions with a lightweight agent panel.
+The MVP combines a phase-aware Uniswap V4 hook with a Next.js dashboard. The hook adjusts swap behavior around high-volatility market phases, while the dashboard reads hook state, displays on-chain events, and explains current market conditions with a lightweight agent panel.
 
 ## Workspace
 
@@ -38,6 +38,6 @@ The `:local` contract commands use `.solc/solc-0.8.30` because Foundry's automat
 
 Fee phases:
 
-- Pre-match: `30 bps`
-- Live match: `100 bps + volatilityBps`, capped at `300 bps`
-- Post-match: `35 bps`
+- Baseline: `30 bps`
+- Live volatility: `100 bps + volatilityBps`, capped at `300 bps`
+- Settlement: `35 bps`

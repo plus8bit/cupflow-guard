@@ -34,11 +34,10 @@ export const cupflowHookAbi = [
     inputs: [
       { indexed: true, name: "sender", type: "address" },
       { indexed: true, name: "poolId", type: "bytes32" },
-      { indexed: false, name: "amount0", type: "int256" },
-      { indexed: false, name: "amount1", type: "int256" },
+      { indexed: false, name: "amount0", type: "int128" },
+      { indexed: false, name: "amount1", type: "int128" },
       { indexed: false, name: "phase", type: "uint8" },
       { indexed: false, name: "feeBps", type: "uint24" }
     ]
   }
 ] as const;
-

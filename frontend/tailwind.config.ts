@@ -1,16 +1,21 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
         cup: {
-          green: "#4ade80",
-          lime: "#d9f99d",
-          dark: "#050807",
-          panel: "rgba(9, 16, 13, 0.76)"
+          accent: "#7CFF45",
+          dark: "#111111",
+          panel: "#1A1A1A",
+          light: "#F9FAFB"
         }
+      },
+      boxShadow: {
+        soft: "0 24px 80px rgba(15, 23, 42, 0.08)",
+        accent: "0 18px 44px rgba(124, 255, 69, 0.24)"
       }
     }
   },
@@ -18,4 +23,3 @@ const config: Config = {
 };
 
 export default config;
-

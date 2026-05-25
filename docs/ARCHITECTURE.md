@@ -2,7 +2,7 @@
 
 ## Product Goal
 
-CupFlow Guard is a World Cup themed Uniswap V4 dynamic-fee hook and dashboard deployed on X Layer.
+CupFlow Guard is an event-aware Uniswap V4 dynamic-fee hook and dashboard deployed on X Layer.
 
 The product has two visible proof layers:
 
@@ -18,13 +18,13 @@ The product has two visible proof layers:
 The hook is attached to a specific V4 pool through the PoolManager. The PoolManager calls hook callbacks during swap execution. For the MVP we use:
 
 - `afterInitialize`: validate that the pool uses `LPFeeLibrary.DYNAMIC_FEE_FLAG`.
-- `beforeSwap`: compute and return a dynamic fee override based on match phase.
+- `beforeSwap`: compute and return a dynamic fee override based on market phase.
 - `afterSwap`: emit a normalized event for dashboard indexing.
 - `afterAddLiquidity`: emit liquidity activity for demo analytics.
 
-### Match Phase Model
+### Market Phase Model
 
-The hook stores a small manager-controlled match state:
+The hook stores a small manager-controlled market state:
 
 ```solidity
 enum MatchPhase {
